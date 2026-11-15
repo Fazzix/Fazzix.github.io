@@ -77,21 +77,30 @@
             <span class="tag">Enhancement One</span>
             <h3>Software Design and Engineering</h3>
             <p>
-              Restructure the app into separate UI, ViewModel, and data layers (MVVM), move database work
-              off the main thread, and add salted password hashing, login lockout, input validation, and
-              automated tests.
+              Refactored the Inventory Tracker into an MVVM layout with repositories, background-thread
+              database work, salted PBKDF2 password hashing, login lockout, sessions, centralized input
+              validation, a Settings screen for alerts, and unit tests.
             </p>
-            <p class="status">Coming in Module Three</p>
+            <ul class="card-links">
+              <li><a href="https://github.com/Fazzix/Fazzix.github.io/tree/main/artifacts/enhanced/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo">Browse enhanced source</a></li>
+              <li><a href="artifacts/narratives/milestone-two-enhancement-one.docx">Enhancement One narrative</a></li>
+            </ul>
+            <p class="status done">Completed &middot; Milestone Two submitted</p>
           </article>
           <article class="card">
             <span class="tag">Enhancement Two</span>
             <h3>Algorithms and Data Structures</h3>
             <p>
-              Add a hash map, prefix tree, and priority queue for fast lookup, type-ahead search, and
-              low-stock alerts, a stable merge sort for multi-field sorting, and benchmarked complexity
-              improvements.
+              Added an in-memory inventory index: HashMap lookup by ID, a name trie for search-as-you-type,
+              a min-heap Needs Reorder panel, stable merge sort for name/quantity/urgency, DiffUtil list
+              updates, and a 10,000-item benchmark with unit tests.
             </p>
-            <p class="status">Coming in Module Four</p>
+            <ul class="card-links">
+              <li><a href="https://github.com/Fazzix/Fazzix.github.io/tree/main/artifacts/enhanced/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/algorithms">Browse algorithms package</a></li>
+              <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/enhanced/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/algorithms/InventoryIndex.java">InventoryIndex.java</a></li>
+              <li><a href="artifacts/narratives/milestone-three-enhancement-two.docx">Enhancement Two narrative</a></li>
+            </ul>
+            <p class="status done">Completed &middot; Milestone Three submitted</p>
           </article>
           <article class="card">
             <span class="tag">Enhancement Three</span>
@@ -104,6 +113,10 @@
             <p class="status">Coming in Module Five</p>
           </article>
         </div>
+        <p class="enhancement-download">
+          <a class="btn" href="artifacts/enhanced-inventory-tracker.zip">Download the enhanced project (zip)</a>
+          <a class="btn" href="https://github.com/Fazzix/Fazzix.github.io/tree/main/artifacts/enhanced">Browse full enhanced project on GitHub</a>
+        </p>
       </div>
     </section>
 
