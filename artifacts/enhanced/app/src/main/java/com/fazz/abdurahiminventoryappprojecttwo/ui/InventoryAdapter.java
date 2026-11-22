@@ -66,7 +66,8 @@ public class InventoryAdapter extends ListAdapter<InventoryItem, InventoryAdapte
         holder.itemNameTextView.setText(item.getItemName());
         holder.quantityTextView.setText(context.getString(R.string.quantity_label, item.getQuantity()));
 
-        boolean lowStock = AlertPolicy.isLowStock(item, threshold);
+        // Prefer the item's own reorder threshold from the Room schema.
+        boolean lowStock = AlertPolicy.isLowStock(item);
         if (lowStock) {
             holder.statusTextView.setText(item.getQuantity() == 0
                     ? R.string.out_of_stock_label

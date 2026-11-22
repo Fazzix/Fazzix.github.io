@@ -111,10 +111,7 @@ public class AuthServiceTest {
         }
 
         @Override
-        public boolean createUser(String username, String passwordHash) {
-            rows.add(new StoredCredential(rows.size() + 1, username, passwordHash));
-            return true;
-        }
+        public long createUser(String username, String passwordHash) { int id = rows.size() + 1; rows.add(new StoredCredential(id, username, passwordHash)); return id; }
 
         @Override
         public StoredCredential findCredential(String username) {

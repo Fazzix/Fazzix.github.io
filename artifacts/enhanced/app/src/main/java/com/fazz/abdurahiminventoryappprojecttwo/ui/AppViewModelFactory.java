@@ -30,7 +30,14 @@ final class AppViewModelFactory implements ViewModelProvider.Factory {
                     container.inventoryRepository,
                     container.alertService,
                     container.alertPreferences,
+                    container.sessionManager,
                     container.validator,
+                    container.backgroundExecutor);
+        }
+        if (modelClass.isAssignableFrom(ReportsViewModel.class)) {
+            return (T) new ReportsViewModel(
+                    container.inventoryRepository,
+                    container.sessionManager,
                     container.backgroundExecutor);
         }
         throw new IllegalArgumentException("Unknown ViewModel " + modelClass.getName());

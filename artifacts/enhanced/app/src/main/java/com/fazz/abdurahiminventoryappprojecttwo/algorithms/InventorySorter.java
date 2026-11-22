@@ -29,10 +29,14 @@ public final class InventorySorter {
                 return Comparator.comparingInt(InventoryItem::getQuantity)
                         .thenComparing(InventoryItem::getId);
             case STOCK_RATIO_ASC:
-                final int safeThreshold = Math.max(threshold, 1);
+                // Prefer each item's own reorder threshold; fall back to the screen default.
                 return (left, right) -> {
-                    double leftRatio = (double) left.getQuantity() / safeThreshold;
-                    double rightRatio = (double) right.getQuantity() / safeThreshold;
+                    int leftThreshold = Math.max(
+                            left.getReorderThreshold() > 0 ? left.getReorderThreshold() : threshold, 1);
+                    int rightThreshold = Math.max(
+                            right.getReorderThreshold() > 0 ? right.getReorderThreshold() : threshold, 1);
+                    double leftRatio = (double) left.getQuantity() / leftThreshold;
+                    double rightRatio = (double) right.getQuantity() / rightThreshold;
                     int compared = Double.compare(leftRatio, rightRatio);
                     if (compared != 0) {
                         return compared;

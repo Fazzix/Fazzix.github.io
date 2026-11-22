@@ -82,6 +82,21 @@
             android:textColor="@color/inventory_text_primary"
             android:textColorHint="@color/inventory_text_hint" />
 
+        <EditText
+            android:id="@+id/editTextReorderThreshold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/edit_text_background"
+            android:hint="@string/reorder_threshold_hint"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:minHeight="52dp"
+            android:padding="14dp"
+            android:singleLine="true"
+            android:textColor="@color/inventory_text_primary"
+            android:textColorHint="@color/inventory_text_hint" />
+
         <Button
             android:id="@+id/buttonAddItem"
             android:layout_width="match_parent"
@@ -114,10 +129,31 @@
             app:strokeColor="@color/inventory_primary" />
 
         <Button
-            android:id="@+id/buttonSettings"
+            android:id="@+id/buttonReports"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="18dp"
+            android:backgroundTint="@color/inventory_accent"
+            android:text="@string/reports_button"
+            android:textAllCaps="false"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/buttonExportCsv"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/export_csv_button"
+            android:textAllCaps="false"
+            android:textColor="@color/inventory_primary"
+            app:strokeColor="@color/inventory_primary" />
+
+        <Button
+            android:id="@+id/buttonSettings"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
             android:backgroundTint="@color/inventory_primary"
             android:text="@string/settings_button"
             android:textAllCaps="false"

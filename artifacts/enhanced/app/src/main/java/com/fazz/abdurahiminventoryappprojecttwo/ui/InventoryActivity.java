@@ -35,6 +35,7 @@ public class InventoryActivity extends AuthenticatedActivity {
 
     private EditText itemNameEditText;
     private EditText quantityEditText;
+    private EditText reorderThresholdEditText;
     private TextView formHeading;
     private TextView needsReorderEmpty;
     private Button updateItemButton;
@@ -59,6 +60,7 @@ public class InventoryActivity extends AuthenticatedActivity {
 
         itemNameEditText = findViewById(R.id.editTextItemName);
         quantityEditText = findViewById(R.id.editTextQuantity);
+        reorderThresholdEditText = findViewById(R.id.editTextReorderThreshold);
         formHeading = findViewById(R.id.textAddItemHeading);
         updateItemButton = findViewById(R.id.buttonUpdateItem);
         needsReorderEmpty = findViewById(R.id.textNeedsReorderEmpty);
@@ -67,6 +69,8 @@ public class InventoryActivity extends AuthenticatedActivity {
         TextView signedInTextView = findViewById(R.id.textSignedInAs);
         Button addItemButton = findViewById(R.id.buttonAddItem);
         Button clearSelectionButton = findViewById(R.id.buttonClearSelection);
+        Button reportsButton = findViewById(R.id.buttonReports);
+        Button exportCsvButton = findViewById(R.id.buttonExportCsv);
         Button settingsButton = findViewById(R.id.buttonSettings);
         RecyclerView inventoryRecyclerView = findViewById(R.id.recyclerViewInventory);
         RecyclerView needsReorderRecyclerView = findViewById(R.id.recyclerViewNeedsReorder);
@@ -129,10 +133,17 @@ public class InventoryActivity extends AuthenticatedActivity {
         });
 
         addItemButton.setOnClickListener(view -> viewModel.addItem(
-                itemNameEditText.getText().toString(), quantityEditText.getText().toString()));
+                itemNameEditText.getText().toString(),
+                quantityEditText.getText().toString(),
+                reorderThresholdEditText.getText().toString()));
         updateItemButton.setOnClickListener(view -> viewModel.updateSelectedItem(
-                itemNameEditText.getText().toString(), quantityEditText.getText().toString()));
+                itemNameEditText.getText().toString(),
+                quantityEditText.getText().toString(),
+                reorderThresholdEditText.getText().toString()));
         clearSelectionButton.setOnClickListener(view -> viewModel.clearSelection());
+        reportsButton.setOnClickListener(view ->
+                startActivity(new Intent(this, ReportsActivity.class)));
+        exportCsvButton.setOnClickListener(view -> viewModel.exportCsv());
         settingsButton.setOnClickListener(view ->
                 startActivity(new Intent(this, SettingsActivity.class)));
 
@@ -182,6 +193,7 @@ public class InventoryActivity extends AuthenticatedActivity {
             if (editing) {
                 itemNameEditText.setText(item.getItemName());
                 quantityEditText.setText(String.valueOf(item.getQuantity()));
+                reorderThresholdEditText.setText(String.valueOf(item.getReorderThreshold()));
             } else {
                 clearForm();
             }
@@ -192,6 +204,8 @@ public class InventoryActivity extends AuthenticatedActivity {
                     this, errors.nameError, ValidationMessages.Field.ITEM_NAME));
             quantityEditText.setError(ValidationMessages.forError(
                     this, errors.quantityError, ValidationMessages.Field.QUANTITY));
+            reorderThresholdEditText.setError(ValidationMessages.forError(
+                    this, errors.thresholdError, ValidationMessages.Field.THRESHOLD));
         });
 
         viewModel.getFormSaved().observe(this, event -> {
@@ -207,6 +221,22 @@ public class InventoryActivity extends AuthenticatedActivity {
                 Toast.makeText(this, message.resolve(this), Toast.LENGTH_SHORT).show();
             }
         });
+
+        viewModel.getCsvExport().observe(this, event -> {
+            String csv = event.getContentIfNotHandled();
+            if (csv != null) {
+                shareCsv(csv);
+            }
+        });
+    }
+
+    private void shareCsv(String csv) {
+        Intent share = new Intent(Intent.ACTION_SEND)
+                .setType("text/csv")
+                .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.csv_share_title))
+                .putExtra(Intent.EXTRA_TEXT, csv);
+        startActivity(Intent.createChooser(share, getString(R.string.csv_share_title)));
+        Toast.makeText(this, R.string.csv_exported, Toast.LENGTH_SHORT).show();
     }
 
     private static InventorySorter.Field fieldForPosition(int position) {
@@ -243,9 +273,12 @@ public class InventoryActivity extends AuthenticatedActivity {
     private void clearForm() {
         itemNameEditText.setText("");
         quantityEditText.setText("");
+        reorderThresholdEditText.setText("");
         itemNameEditText.setError(null);
         quantityEditText.setError(null);
+        reorderThresholdEditText.setError(null);
         itemNameEditText.clearFocus();
         quantityEditText.clearFocus();
+        reorderThresholdEditText.clearFocus();
     }
 }

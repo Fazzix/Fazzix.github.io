@@ -33,15 +33,31 @@ public final class AlertPolicy {
         }
     }
 
+    /** Uses the item's own reorder threshold (Enhancement Three). */
+    public static boolean isLowStock(InventoryItem item) {
+        return item.isLowStock();
+    }
+
+    /**
+     * Fallback used when a screen still has only a global threshold (for example before an item
+     * snapshot includes {@code reorderThreshold}).
+     */
     public static boolean isLowStock(InventoryItem item, int threshold) {
         return item.getQuantity() <= threshold;
     }
 
-    public Decision evaluate(List<InventoryItem> items, int threshold, Set<Integer> alreadyAlerted) {
+    /**
+     * Evaluates alerts with each item's per-item reorder threshold.
+     *
+     * @param defaultThreshold unused fallback kept so existing call sites compile; items from Room
+     *                         always carry their own threshold
+     */
+    public Decision evaluate(List<InventoryItem> items, int defaultThreshold,
+                             Set<Integer> alreadyAlerted) {
         List<InventoryItem> newAlerts = new ArrayList<>();
         Set<Integer> stillLow = new HashSet<>();
         for (InventoryItem item : items) {
-            if (!isLowStock(item, threshold)) {
+            if (!isLowStock(item)) {
                 continue;
             }
             stillLow.add(item.getId());

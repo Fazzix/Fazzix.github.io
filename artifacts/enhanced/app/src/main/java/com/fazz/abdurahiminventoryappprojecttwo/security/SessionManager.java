@@ -59,7 +59,16 @@ public final class SessionManager {
         return preferences.getString(KEY_USERNAME, "");
     }
 
+    /**
+     * Signed-in user primary key, or {@link #NO_USER} when nobody is signed in. Inventory queries
+     * use this value so one account cannot read another account's rows.
+     */
+    public int getUserId() {
+        return preferences.getInt(KEY_USER_ID, NO_USER);
+    }
+
     public void end() {
         preferences.edit().clear().apply();
     }
 }
+

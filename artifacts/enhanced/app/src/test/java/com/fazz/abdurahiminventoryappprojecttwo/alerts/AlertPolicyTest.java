@@ -17,21 +17,15 @@ public class AlertPolicyTest {
 
     private final AlertPolicy policy = new AlertPolicy();
 
-    private final InventoryItem paper = new InventoryItem(1, "Printer Paper", 0);
-    private final InventoryItem labels = new InventoryItem(2, "Barcode Labels", 4);
-    private final InventoryItem boxes = new InventoryItem(3, "Shipping Boxes", 28);
+    // reorderThreshold is the 4th constructor argument (per-item rule from Enhancement Three).
+    private final InventoryItem paper = new InventoryItem(1, "Printer Paper", 0, 0);
+    private final InventoryItem labels = new InventoryItem(2, "Barcode Labels", 4, 4);
+    private final InventoryItem boxes = new InventoryItem(3, "Shipping Boxes", 28, 5);
 
     @Test
-    public void defaultThresholdAlertsOnlyOutOfStock() {
+    public void alertsWhenQuantityAtOrBelowItemThreshold() {
         AlertPolicy.Decision decision = policy.evaluate(
                 Arrays.asList(paper, labels, boxes), 0, Collections.emptySet());
-        assertEquals(Collections.singletonList(paper), decision.getNewAlerts());
-    }
-
-    @Test
-    public void thresholdIsInclusive() {
-        AlertPolicy.Decision decision = policy.evaluate(
-                Arrays.asList(paper, labels, boxes), 4, Collections.emptySet());
         assertEquals(Arrays.asList(paper, labels), decision.getNewAlerts());
     }
 
@@ -47,10 +41,11 @@ public class AlertPolicyTest {
 
     @Test
     public void restockedOrDeletedItemsAreResolved() {
-        InventoryItem restockedPaper = new InventoryItem(1, "Printer Paper", 50);
+        InventoryItem restockedPaper = new InventoryItem(1, "Printer Paper", 50, 0);
         Set<Integer> alerted = new HashSet<>(Arrays.asList(1, 99));
 
-        AlertPolicy.Decision decision = policy.evaluate(Collections.singletonList(restockedPaper), 0, alerted);
+        AlertPolicy.Decision decision = policy.evaluate(
+                Collections.singletonList(restockedPaper), 0, alerted);
         assertTrue(decision.getNewAlerts().isEmpty());
         assertEquals(new HashSet<>(Arrays.asList(1, 99)), decision.getResolvedIds());
     }
@@ -61,10 +56,11 @@ public class AlertPolicyTest {
         alerted.add(1);
 
         AlertPolicy.Decision restocked = policy.evaluate(
-                Collections.singletonList(new InventoryItem(1, "Printer Paper", 10)), 0, alerted);
+                Collections.singletonList(new InventoryItem(1, "Printer Paper", 10, 0)), 0, alerted);
         alerted.removeAll(restocked.getResolvedIds());
 
-        AlertPolicy.Decision droppedAgain = policy.evaluate(Collections.singletonList(paper), 0, alerted);
+        AlertPolicy.Decision droppedAgain = policy.evaluate(
+                Collections.singletonList(paper), 0, alerted);
         assertEquals(Collections.singletonList(paper), droppedAgain.getNewAlerts());
     }
 }

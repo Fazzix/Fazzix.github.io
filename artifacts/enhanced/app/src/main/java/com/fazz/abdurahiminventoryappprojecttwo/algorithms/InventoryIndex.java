@@ -15,25 +15,24 @@ import java.util.Set;
 /**
  * In-memory index over the current inventory snapshot. A {@link HashMap} gives average O(1)
  * lookup by ID, a {@link NameTrie} supports search-as-you-type, and a min-heap ranks the items
- * that most urgently need reordering by stock ratio {@code quantity / max(threshold, 1)}.
+ * that most urgently need reordering by each item's stock ratio
+ * {@code quantity / max(reorderThreshold, 1)}.
  */
 public final class InventoryIndex {
 
     private final Map<Integer, InventoryItem> byId = new HashMap<>();
     private NameTrie nameTrie = new NameTrie();
     private PriorityQueue<InventoryItem> lowStockHeap =
-            new PriorityQueue<>(urgencyComparator(0));
-    private int threshold;
+            new PriorityQueue<>(perItemUrgencyComparator());
 
     /**
      * Rebuilds every structure from a full list. Cost is O(n · m) across names and O(n log n)
-     * to fill the heap.
+     * to fill the heap. Low-stock membership uses each item's own reorder threshold.
      */
-    public synchronized void rebuild(List<InventoryItem> items, int threshold) {
+    public synchronized void rebuild(List<InventoryItem> items) {
         byId.clear();
-        this.threshold = threshold;
         nameTrie = new NameTrie();
-        lowStockHeap = new PriorityQueue<>(urgencyComparator(threshold));
+        lowStockHeap = new PriorityQueue<>(perItemUrgencyComparator());
         if (items == null) {
             return;
         }
@@ -42,10 +41,19 @@ public final class InventoryIndex {
             for (String token : tokens(item.getItemName())) {
                 nameTrie.insert(token, item.getId());
             }
-            if (item.getQuantity() <= threshold) {
+            if (item.isLowStock()) {
                 lowStockHeap.offer(item);
             }
         }
+    }
+
+    /**
+     * @deprecated Prefer {@link #rebuild(List)}; the threshold argument is ignored because each
+     * item now carries its own reorder threshold.
+     */
+    @Deprecated
+    public synchronized void rebuild(List<InventoryItem> items, int ignoredThreshold) {
+        rebuild(items);
     }
 
     /** Average O(1) lookup by primary key. */
@@ -55,10 +63,6 @@ public final class InventoryIndex {
 
     public synchronized int size() {
         return byId.size();
-    }
-
-    public synchronized int getThreshold() {
-        return threshold;
     }
 
     /**
@@ -96,11 +100,10 @@ public final class InventoryIndex {
         return top;
     }
 
-    static Comparator<InventoryItem> urgencyComparator(int threshold) {
-        final int safeThreshold = Math.max(threshold, 1);
+    static Comparator<InventoryItem> perItemUrgencyComparator() {
         return (left, right) -> {
-            double leftRatio = (double) left.getQuantity() / safeThreshold;
-            double rightRatio = (double) right.getQuantity() / safeThreshold;
+            double leftRatio = (double) left.getQuantity() / Math.max(left.getReorderThreshold(), 1);
+            double rightRatio = (double) right.getQuantity() / Math.max(right.getReorderThreshold(), 1);
             int compared = Double.compare(leftRatio, rightRatio);
             if (compared != 0) {
                 return compared;

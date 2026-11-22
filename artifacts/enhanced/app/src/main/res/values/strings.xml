@@ -14,13 +14,18 @@
     <string name="back_to_login_button">Back to Login</string>
 
     <string name="inventory_title">Inventory Dashboard</string>
-    <string name="inventory_subtitle_project_three">Track item names and quantities saved in the local SQLite database.</string>
+    <string name="inventory_subtitle_project_three">Track stock in a Room database with per-item reorder rules, audit history, and reports.</string>
     <string name="add_item_heading">Add Item</string>
     <string name="item_name_hint">Item name</string>
     <string name="quantity_hint">Quantity</string>
+    <string name="reorder_threshold_hint">Reorder when quantity is at or below</string>
     <string name="add_item_button">Add Item to Grid</string>
     <string name="update_item_button">Update Selected Item</string>
     <string name="clear_selection_button">Clear Selection</string>
+    <string name="reports_button">Inventory Reports</string>
+    <string name="export_csv_button">Export Inventory CSV</string>
+    <string name="csv_share_title">Share inventory CSV</string>
+    <string name="csv_exported">Inventory CSV ready to share.</string>
     <string name="current_inventory_heading">Current Inventory</string>
     <string name="needs_reorder_heading">Needs Reorder</string>
     <string name="needs_reorder_empty">No items are at or below the low-stock threshold.</string>
@@ -94,7 +99,7 @@
 
     <!-- Settings -->
     <string name="settings_title">Alert Settings</string>
-    <string name="settings_description">Choose when items count as low stock and where SMS alerts are sent. The app still works if you do not allow SMS or notifications.</string>
+    <string name="settings_description">Set the default reorder threshold for new items and where SMS alerts are sent. Each item can override the default. The app still works if you do not allow SMS or notifications.</string>
     <string name="permissions_all_granted">SMS and notifications are allowed</string>
     <string name="permissions_sms_only">SMS is allowed; notifications are off</string>
     <string name="permissions_notifications_only">Notifications are allowed; SMS is off</string>
@@ -107,10 +112,22 @@
     <string name="request_permissions_button">Allow SMS and Notifications</string>
     <string name="phone_label">Alert phone number</string>
     <string name="phone_hint">e.g. +1 555 521 5554 (leave blank for no SMS)</string>
-    <string name="threshold_label">Low-stock threshold</string>
-    <string name="threshold_hint">Alert when quantity is at or below</string>
+    <string name="threshold_label">Default reorder threshold</string>
+    <string name="threshold_hint">Used for new items when the form field is left blank</string>
     <string name="save_settings_button">Save Settings</string>
     <string name="settings_saved">Settings saved.</string>
     <string name="logout_button">Log Out</string>
     <string name="continue_inventory_button">Back to Inventory</string>
+
+    <!-- Reports (Enhancement Three) -->
+    <string name="reports_title">Inventory Reports</string>
+    <string name="reports_subtitle">Totals come from Room queries scoped to your account.</string>
+    <string name="reports_category_heading">Stock by category</string>
+    <string name="reports_low_stock_heading">Low-stock items</string>
+    <string name="reports_movements_heading">Most moved (last 30 days)</string>
+    <string name="reports_empty">Nothing to show yet.</string>
+    <string name="reports_category_line">%1$s — %2$d items, %3$d units</string>
+    <string name="reports_low_stock_line">%1$s — qty %2$d (reorder at %3$d)</string>
+    <string name="reports_movement_line">%1$s — %2$d moves, net change %3$d</string>
+    <string name="reports_back_button">Back to Inventory</string>
 </resources>

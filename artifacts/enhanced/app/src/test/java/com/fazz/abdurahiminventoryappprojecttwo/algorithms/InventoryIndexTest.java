@@ -16,13 +16,13 @@ import java.util.List;
 public class InventoryIndexTest {
 
     private final InventoryIndex index = new InventoryIndex();
-    private final InventoryItem paper = new InventoryItem(1, "Printer Paper", 0);
-    private final InventoryItem labels = new InventoryItem(2, "Barcode Labels", 4);
-    private final InventoryItem boxes = new InventoryItem(3, "Shipping Boxes", 28);
+    private final InventoryItem paper = new InventoryItem(1, "Printer Paper", 0, 5);
+    private final InventoryItem labels = new InventoryItem(2, "Barcode Labels", 4, 5);
+    private final InventoryItem boxes = new InventoryItem(3, "Shipping Boxes", 28, 5);
 
     @Before
     public void setUp() {
-        index.rebuild(Arrays.asList(paper, labels, boxes), 5);
+        index.rebuild(Arrays.asList(paper, labels, boxes));
     }
 
     @Test
@@ -58,7 +58,7 @@ public class InventoryIndexTest {
 
     @Test
     public void rebuild_replacesPreviousContents() {
-        index.rebuild(Collections.singletonList(boxes), 0);
+        index.rebuild(Collections.singletonList(boxes));
         assertEquals(1, index.size());
         assertNull(index.getById(1));
         assertTrue(index.topNeedsReorder(5).isEmpty());

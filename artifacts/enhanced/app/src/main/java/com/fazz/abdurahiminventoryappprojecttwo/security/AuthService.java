@@ -34,9 +34,9 @@ public final class AuthService {
         if (users.usernameExists(username.getValue())) {
             return AuthResult.of(AuthResult.Status.USERNAME_TAKEN);
         }
-        boolean created = users.createUser(username.getValue(), hasher.hash(checkedPassword.getValue()));
-        return created
-                ? AuthResult.success(-1, username.getValue())
+        long userId = users.createUser(username.getValue(), hasher.hash(checkedPassword.getValue()));
+        return userId > 0
+                ? AuthResult.success((int) userId, username.getValue())
                 : AuthResult.of(AuthResult.Status.ERROR);
     }
 
