@@ -81,6 +81,12 @@ a:hover { color: var(--accent-dark); }
 .section { padding: 3.5rem 0; }
 .section.alt { background: var(--bg-alt); }
 .section h2 { margin-top: 0; font-size: 1.7rem; }
+.section h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.15rem;
+  color: var(--accent-dark);
+}
+.section p { max-width: 720px; color: var(--text); }
 
 .status {
   display: inline-block;

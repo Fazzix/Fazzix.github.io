@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abdurahim Kalonov | CS 499 ePortfolio</title>
-  <meta name="description" content="Computer Science capstone ePortfolio of Abdurahim Kalonov, Southern New Hampshire University.">
+  <meta name="description" content="Computer Science capstone ePortfolio of Abdurahim Kalonov: mobile and full-stack software engineering, algorithms, databases, and security.">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -27,16 +27,15 @@
     <section class="hero">
       <div class="container">
         <p class="eyebrow">CS 499 Computer Science Capstone &middot; Southern New Hampshire University</p>
-        <h1>Professional ePortfolio</h1>
+        <h1>Abdurahim Kalonov</h1>
         <p class="lead">
-          I am a computer science student focused on mobile and full-stack development of secure,
-          data-driven applications. This portfolio follows one application, my CS 360 Inventory Tracker
-          for Android, as I enhance it in software design and engineering, algorithms and data structures,
-          and databases.
+          Mobile and full-stack focused computer science graduate. This ePortfolio shows how I took one
+          CS 360 Inventory Tracker Android app and strengthened it across software design, algorithms,
+          and databases, with security treated as a design requirement rather than an afterthought.
         </p>
         <div class="hero-actions">
-          <a class="btn primary" href="#enhancements">View enhancements</a>
-          <a class="btn" href="#artifact">See the original code</a>
+          <a class="btn primary" href="#about">Read self-assessment</a>
+          <a class="btn" href="#enhancements">View enhancements</a>
         </div>
       </div>
     </section>
@@ -45,11 +44,63 @@
       <div class="container">
         <h2>Professional Self-Assessment</h2>
         <p>
-          My professional self-assessment will introduce my skills in collaboration, stakeholder
-          communication, data structures and algorithms, software engineering, databases, and security,
-          and explain how the artifacts in this portfolio fit together.
+          I started the Computer Science program at Southern New Hampshire University in Fall 2024 and am
+          finishing with CS 499. My goal is to work as a software engineer building mobile and full-stack
+          applications that people rely on every day, with emphasis on secure, data-driven software.
+          Coursework and this ePortfolio shifted how I prove that goal: not only by shipping screens, but
+          by showing maintainable architecture, tested changes, clear communication, and adversarial thinking.
         </p>
-        <p class="status">Coming in Module Seven</p>
+        <h3>Collaboration and decision making</h3>
+        <p>
+          Even as the sole developer on the capstone artifact, I ran the work like a small team would.
+          CS 250 introduced agile review habits. In CS 499 I recorded a code review for peers or a manager,
+          kept Git history readable by enhancement, and used package boundaries so alerts, algorithms, and
+          persistence can be owned separately. That structure supports organizational decision making:
+          stakeholders can see why hashing, lockout, sessions, and per-user data isolation were required
+          before the next feature lands.
+        </p>
+        <h3>Communication with stakeholders</h3>
+        <p>
+          The code review video explains existing behavior, risks, and planned fixes without assuming the
+          viewer will read every file. Three narratives adapt the same story for a formal reader and name
+          the course outcomes each change supports. This site is the visual layer: navigation from
+          self-assessment to review, enhancements, and the original artifact. Earlier projects such as the
+          CS 465 Travlr full-stack app and the CS 410 security report practiced the same audience-first writing.
+        </p>
+        <h3>Data structures and algorithms</h3>
+        <p>
+          Enhancement Two replaced full-list scans with an InventoryIndex: HashMap lookup by id, a prefix
+          trie for search-as-you-type, a min-heap Needs Reorder panel, stable merge sort, and DiffUtil list
+          updates, verified with a 10,000-item benchmark. That work continues habits from CS 260 and CS 370:
+          state complexity, compare alternatives, and accept memory cost when interactive latency matters.
+        </p>
+        <h3>Software engineering and databases</h3>
+        <p>
+          Enhancement One moved the app to MVVM with repositories, background work, validation, and unit
+          tests. Enhancement Three replaced SQLiteOpenHelper with Room schema version 2: per-user categories
+          and items, foreign keys, CHECK constraints, indexes, stock movement audit history, a safe migration,
+          reports, and CSV export. Keeping repository interfaces stable let the UI stay put while storage matured.
+          DAD 220 SQL foundations and CS 465 server-side work give me language for comparing local mobile
+          persistence with cloud-backed stores as a product grows.
+        </p>
+        <h3>Security mindset</h3>
+        <p>
+          CS 410 and CS 405 trained me to anticipate abuse. In Inventory Tracker that became salted PBKDF2
+          hashing, login lockout, sessions, disabled automatic backups, ownership filters on every inventory
+          query, and validation in both forms and schema. Those choices are the evidence I want a hiring
+          manager to weigh beside claims on a resume.
+        </p>
+        <h3>How the artifacts fit together</h3>
+        <p>
+          The original CS 360 app is the baseline. Enhancement One makes authentication and structure safer
+          to maintain. Enhancement Two makes stock operations scale for interactive use. Enhancement Three
+          makes ownership, history, and reporting honest in the database. The review explains the plan; the
+          narratives explain the learning; this section introduces the proof that follows.
+        </p>
+        <p class="enhancement-download">
+          <a class="btn primary" href="artifacts/narratives/professional-self-assessment.docx">Download self-assessment (Word)</a>
+        </p>
+        <p class="status done">Final ePortfolio &middot; Module Seven</p>
       </div>
     </section>
 
@@ -57,8 +108,9 @@
       <div class="container">
         <h2>Code Review</h2>
         <p>
-          A recorded walkthrough of the original Inventory Tracker: how it works today, an analysis of its
-          structure, efficiency, security, and testing, and the plan for each enhancement.
+          A recorded walkthrough of the original Inventory Tracker for peers or a manager: existing
+          features, analysis of structure, efficiency, security, and testing, and the planned enhancements
+          across software design, algorithms, and databases.
         </p>
         <video class="review-video" controls preload="metadata">
           <source src="assets/video/code-review.mp4" type="video/mp4">
@@ -72,6 +124,10 @@
     <section id="enhancements" class="section">
       <div class="container">
         <h2>Artifact Enhancements</h2>
+        <p>
+          One artifact, three categories. Each card links to source highlights and the written narrative
+          that justifies the work and names the course outcomes it supports.
+        </p>
         <div class="cards">
           <article class="card">
             <span class="tag">Enhancement One</span>
@@ -85,7 +141,7 @@
               <li><a href="https://github.com/Fazzix/Fazzix.github.io/tree/main/artifacts/enhanced/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo">Browse enhanced source</a></li>
               <li><a href="artifacts/narratives/milestone-two-enhancement-one.docx">Enhancement One narrative</a></li>
             </ul>
-            <p class="status done">Completed &middot; Milestone Two submitted</p>
+            <p class="status done">Completed &middot; Milestone Two</p>
           </article>
           <article class="card">
             <span class="tag">Enhancement Two</span>
@@ -100,7 +156,7 @@
               <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/enhanced/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/algorithms/InventoryIndex.java">InventoryIndex.java</a></li>
               <li><a href="artifacts/narratives/milestone-three-enhancement-two.docx">Enhancement Two narrative</a></li>
             </ul>
-            <p class="status done">Completed &middot; Milestone Three submitted</p>
+            <p class="status done">Completed &middot; Milestone Three</p>
           </article>
           <article class="card">
             <span class="tag">Enhancement Three</span>
@@ -115,12 +171,13 @@
               <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/enhanced/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/data/room/InventoryMigrations.java">InventoryMigrations.java</a></li>
               <li><a href="artifacts/narratives/milestone-four-enhancement-three.docx">Enhancement Three narrative</a></li>
             </ul>
-            <p class="status done">Completed &middot; Milestone Four submitted</p>
+            <p class="status done">Completed &middot; Milestone Four</p>
           </article>
         </div>
         <p class="enhancement-download">
           <a class="btn" href="artifacts/enhanced-inventory-tracker.zip">Download the enhanced project (zip)</a>
-          <a class="btn" href="https://github.com/Fazzix/Fazzix.github.io/tree/main/artifacts/enhanced">Browse full enhanced project on GitHub</a>
+          <a class="btn" href="artifacts/original-inventory-tracker.zip">Download the original project (zip)</a>
+          <a class="btn" href="https://github.com/Fazzix/Fazzix.github.io/tree/main/artifacts/enhanced">Browse enhanced project on GitHub</a>
         </p>
       </div>
     </section>
@@ -131,15 +188,15 @@
         <p>
           A Java Android app built in CS 360: Mobile Architecture and Programming (September 2026). Users
           register and log in, manage inventory items in a grid backed by SQLite, and can enable SMS alerts
-          when an item runs out of stock.
+          when an item runs out of stock. The files below are the pre-enhancement baseline.
         </p>
         <ul class="file-list">
-          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/DatabaseHelper.java">DatabaseHelper.java</a> &mdash; SQLite tables and queries</li>
-          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/InventoryActivity.java">InventoryActivity.java</a> &mdash; inventory screen and low-stock alerts</li>
-          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/MainActivity.java">MainActivity.java</a> &mdash; login</li>
-          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/RegisterActivity.java">RegisterActivity.java</a> &mdash; account creation</li>
-          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/SmsPermissionActivity.java">SmsPermissionActivity.java</a> &mdash; SMS permission</li>
-          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/InventoryAdapter.java">InventoryAdapter.java</a> &mdash; grid adapter</li>
+          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/DatabaseHelper.java">DatabaseHelper.java</a> - SQLite tables and queries</li>
+          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/InventoryActivity.java">InventoryActivity.java</a> - inventory screen and low-stock alerts</li>
+          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/MainActivity.java">MainActivity.java</a> - login</li>
+          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/RegisterActivity.java">RegisterActivity.java</a> - account creation</li>
+          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/SmsPermissionActivity.java">SmsPermissionActivity.java</a> - SMS permission</li>
+          <li><a href="https://github.com/Fazzix/Fazzix.github.io/blob/main/artifacts/original/app/src/main/java/com/fazz/abdurahiminventoryappprojecttwo/InventoryAdapter.java">InventoryAdapter.java</a> - grid adapter</li>
         </ul>
         <p><a class="btn" href="https://github.com/Fazzix/Fazzix.github.io/tree/main/artifacts/original">Browse the full original project on GitHub</a></p>
       </div>
@@ -149,7 +206,11 @@
   <footer id="contact" class="site-footer">
     <div class="container">
       <p><strong>Abdurahim Kalonov</strong> &middot; B.S. Computer Science candidate, Southern New Hampshire University</p>
-      <p><a href="https://github.com/Fazzix">github.com/Fazzix</a></p>
+      <p>
+        ePortfolio: <a href="https://fazzix.github.io/">https://fazzix.github.io/</a>
+        &middot;
+        <a href="https://github.com/Fazzix">github.com/Fazzix</a>
+      </p>
     </div>
   </footer>
 </body>
